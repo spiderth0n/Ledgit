@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dune",
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "year": 1965,
+    "genres": [
+      "sci-fi",
+      "classic"
+    ],
+    "rating": 4.5,
+    "read": true,
+    "finished": "2023-06-18"
+  },
+  {
+    "id": "left-hand-of-darkness",
+    "title": "The Left Hand of Darkness",
+    "author": "Ursula K. Le Guin",
+    "year": 1969,
+    "genres": [
+      "sci-fi"
+    ],
+    "rating": 4.3,
+    "read": false
+  },
+  {
+    "id": "neuromancer",
+    "title": "Neuromancer",
+    "author": "William Gibson",
+    "year": 1984,
+    "genres": [
+      "sci-fi",
+      "cyberpunk"
+    ],
+    "rating": 4,
+    "read": true,
+    "finished": "2024-01-09"
+  },
+  {
+    "id": "nineteen-eighty-four",
+    "title": "Nineteen Eighty-Four",
+    "author": "George Orwell",
+    "year": 1949,
+    "genres": [
+      "dystopia",
+      "classic"
+    ],
+    "rating": 4.6,
+    "read": true,
+    "finished": "2023-03-02"
+  },
+  {
+    "id": "piranesi",
+    "title": "Piranesi",
+    "author": "Susanna Clarke",
+    "year": 2020,
+    "genres": [
+      "fantasy"
+    ],
+    "rating": 4.4,
+    "read": false
+  },
+  {
+    "id": "project-hail-mary",
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "year": 2021,
+    "genres": [
+      "sci-fi"
+    ],
+    "rating": 4.8,
+    "read": true,
+    "finished": "2024-08-30"
+  },
+  {
+    "id": "the-dispossessed",
+    "title": "The Dispossessed",
+    "author": "Ursula K. Le Guin",
+    "year": 1974,
+    "genres": [
+      "sci-fi",
+      "political"
+    ],
+    "rating": 4.5,
+    "read": false
+  },
+  {
+    "id": "the-hobbit",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "year": 1937,
+    "genres": [
+      "fantasy",
+      "classic"
+    ],
+    "rating": 4.7,
+    "read": true,
+    "finished": "2022-11-21"
+  }
+]

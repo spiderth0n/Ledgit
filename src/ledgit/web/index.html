@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="color-scheme" content="light dark">
+  <title>Ledgit</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <h1><span class="logo" aria-hidden="true">&#9638;</span> Ledgit</h1>
+    <select id="collection" aria-label="Collection"></select>
+    <span id="status" class="pill" hidden></span>
+    <button id="btn-history" class="ghost" type="button">History</button>
+  </header>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search records" aria-label="Search records">
+    <button id="btn-new" class="primary" type="button">+ New</button>
+  </div>
+
+  <main>
+    <p id="empty" class="muted" hidden>No records yet. Tap <b>+ New</b> to add one.</p>
+    <div class="table-wrap"><table id="grid"><thead></thead><tbody></tbody></table></div>
+    <p id="count" class="muted"></p>
+  </main>
+
+  <dialog id="editor">
+    <form method="dialog" id="form" novalidate>
+      <h2 id="editor-title">Record</h2>
+      <div id="fields"></div>
+      <ul id="errors" class="errors" role="alert"></ul>
+      <div class="row">
+        <button id="btn-delete" class="danger" type="button">Delete</button>
+        <button id="btn-rec-history" class="ghost" type="button">History</button>
+        <span class="spacer"></span>
+        <button id="btn-cancel" class="ghost" type="button">Cancel</button>
+        <button id="btn-save" class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="history">
+    <h2 id="history-title">History</h2>
+    <ol id="commits" class="commits"></ol>
+    <pre id="diff" class="diff" hidden></pre>
+    <div class="row"><span class="spacer"></span><button id="btn-history-close" class="ghost" type="button">Close</button></div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer><\/script>
+</body>
+</html>

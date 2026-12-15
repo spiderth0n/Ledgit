@@ -1,0 +1,142 @@
+{
+  "name": "ledgit",
+  "version": "0.1.0",
+  "description": "Git-backed versioned database: put, get and query JSON/CSV records, browse history and roll back to any commit.",
+  "transport": "stdio",
+  "command": "python",
+  "args": [
+    "-m",
+    "ledgit.mcp_server"
+  ],
+  "env": {
+    "LEDGIT_ROOT": "./ledger"
+  },
+  "tools": [
+    {
+      "name": "put_record",
+      "description": "Insert or replace a record in a collection (validated against its JSON Schema, saved as one git commit).",
+      "parameters": [
+        {
+          "name": "collection",
+          "type": "string",
+          "description": "Collection name, e.g. books.",
+          "required": true
+        },
+        {
+          "name": "record",
+          "type": "object",
+          "description": "The record. An id is generated if missing.",
+          "required": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "Optional commit message.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "get_record",
+      "description": "Fetch one record by id.",
+      "parameters": [
+        {
+          "name": "collection",
+          "type": "string",
+          "description": "Collection name.",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Record id.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "query",
+      "description": "Filter and sort records, e.g. where {\"year\": {\"$gte\": 1950}} sort \"-year\".",
+      "parameters": [
+        {
+          "name": "collection",
+          "type": "string",
+          "description": "Collection name.",
+          "required": true
+        },
+        {
+          "name": "where",
+          "type": "object",
+          "description": "Filter object ($eq $ne $gt $gte $lt $lte $in $nin $contains $icontains $startswith $exists).",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "description": "Comma separated fields, '-' prefix for descending.",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Max records.",
+          "required": false
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "description": "Records to skip.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "history",
+      "description": "List commits for the ledger, a collection or one record.",
+      "parameters": [
+        {
+          "name": "collection",
+          "type": "string",
+          "description": "Limit to this collection.",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Limit to this record (needs collection).",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Max commits.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "rollback",
+      "description": "Restore an earlier commit's state as a NEW commit (history is kept).",
+      "parameters": [
+        {
+          "name": "commit",
+          "type": "string",
+          "description": "Commit sha to restore.",
+          "required": true
+        },
+        {
+          "name": "collection",
+          "type": "string",
+          "description": "Only restore this collection.",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Only restore this record.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
